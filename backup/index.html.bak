@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>寻味成都</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- 首页 -->
+        <div class="page page-home active" id="page-home">
+            <div class="page-content">
+                <!-- 搜索框 -->
+                <div class="search-box">
+                    <svg class="search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="11" cy="11" r="7" stroke="#4F4F4F" stroke-width="2" />
+                        <path d="M16 16L20 20" stroke="#4F4F4F" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span class="search-placeholder">搜索</span>
+                </div>
+
+                <!-- 今日推荐模块 -->
+                <div class="today-recommend" id="today-recommend">
+                    <img src="src/images/banners/today-recommend.jpg" alt="今日推荐" class="recommend-bg">
+                    <div class="recommend-content">
+                        <h1 class="recommend-title">今日推荐</h1>
+                        <div class="recommend-nav recommend-nav-left" onclick="RecommendModule.prev()">
+                            <svg width="12" height="24" viewBox="0 0 12 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 2L2 12L10 22" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="recommend-nav recommend-nav-right" onclick="RecommendModule.next()">
+                            <svg width="12" height="24" viewBox="0 0 12 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 2L10 12L2 22" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <button class="detail-btn" onclick="RecommendModule.goToDetail()">了解详情</button>
+                    </div>
+                    <div class="recommend-info" id="recommend-info">
+                        <span class="recommend-name">火锅</span>
+                        <span class="recommend-rating">⭐ 4.9</span>
+                    </div>
+                    <div class="recommend-dots" id="recommend-dots"></div>
+                </div>
+
+                <!-- 今天吃什么模块 -->
+                <div class="lottery-section" id="random-pick-section">
+                    <img src="src/images/restaurants/hotpot.jpg" alt="今天吃什么" class="lottery-bg">
+                    <div class="lottery-content">
+                        <h2 class="lottery-title">今天吃什么</h2>
+                        <p class="lottery-subtitle">犹豫不决？随机推荐一家餐厅</p>
+                        <button class="detail-btn" onclick="RandomPickModule.spin()">试试手气</button>
+                    </div>
+                </div>
+
+                <!-- 餐厅列表 -->
+                <div class="restaurant-list" id="restaurant-list">
+                    <!-- 餐厅卡片将通过 JS 动态渲染 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 地图页 -->
+        <div class="page page-map" id="page-map">
+            <!-- 筛选栏 -->
+            <div class="map-filter-bar">
+                <div class="filter-item" data-filter="distance">
+                    <span>距离</span>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <path d="M3 5L6 8L9 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="filter-item" data-filter="rating">
+                    <span>评分</span>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <path d="M3 5L6 8L9 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="filter-item" data-filter="cuisine">
+                    <span>菜系</span>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <path d="M3 5L6 8L9 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+            <!-- 地图容器 -->
+            <div class="map-container" id="map-container"></div>
+            <!-- 底部餐厅卡片 -->
+            <div class="map-bottom-card" id="map-bottom-card">
+                <div class="map-card-slider" id="map-card-slider">
+                    <!-- 餐厅卡片将通过 JS 动态渲染 -->
+                </div>
+                <div class="map-card-indicator" id="map-card-indicator"></div>
+            </div>
+        </div>
+
+        <!-- 详情页 -->
+        <div class="page page-detail" id="page-detail">
+            <div class="page-content">
+                <div class="detail-header">
+                    <img src="src/images/restaurants/mcdonalds.jpg" alt="餐厅详情" class="detail-main-image">
+                </div>
+                <div class="detail-gallery">
+                    <div class="gallery-placeholder"></div>
+                    <div class="gallery-placeholder"></div>
+                    <div class="gallery-placeholder"></div>
+                    <div class="gallery-placeholder"></div>
+                    <div class="gallery-placeholder"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 收藏页面 -->
+        <div class="page page-favorite" id="page-favorite">
+            <div class="page-content">
+                <h1 class="page-title">我的收藏</h1>
+                <div class="favorite-list" id="favorite-list"></div>
+                <div class="empty-state" id="favorite-empty" style="display: none;">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z"
+                            stroke="#BDBDBD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                            d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21"
+                            stroke="#BDBDBD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <p class="empty-text">还没有收藏任何餐厅</p>
+                    <p class="empty-subtext">浏览首页，收藏你喜欢的餐厅</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 评分页面 -->
+        <div class="page page-profile" id="page-profile">
+            <div class="page-content">
+                <h1 class="page-title">我的评分</h1>
+                <div class="rating-list" id="rating-list"></div>
+                <div class="empty-state" id="rating-empty" style="display: none;">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                            stroke="#BDBDBD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <p class="empty-text">还没有给任何餐厅评分</p>
+                    <p class="empty-subtext">浏览餐厅，分享你的评价</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部导航栏 -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-page="page-home">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span>首页</span>
+            </div>
+            <div class="nav-item" data-page="page-map">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path
+                        d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>地图</span>
+            </div>
+            <div class="nav-item" data-page="page-favorite">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path
+                        d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>收藏</span>
+            </div>
+            <div class="nav-item" data-page="page-profile">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>评分</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- 数据层 -->
+    <script src="src/data/restaurants.js"></script>
+    <script src="src/utils/storage.js"></script>
+    <script src="src/utils/location.js"></script>
+    <!-- 页面逻辑 -->
+    <script src="src/pages/favorite.js"></script>
+    <script src="src/pages/profile.js"></script>
+    <!-- 组件 -->
+    <script src="src/components/rating-modal.js"></script>
+    <script src="src/components/search-modal.js"></script>
+    <!-- 功能模块 -->
+    <script src="src/modules/recommend-module.js"></script>
+    <script src="src/modules/random-pick-module.js"></script>
+    <script src="src/modules/map-module.js"></script>
+    <!-- Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- 主脚本 -->
+    <script src="src/scripts/main.js"></script>
+</body>
+
+</html>

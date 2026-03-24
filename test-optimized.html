@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#FFF8E7">
+    <title>测试 Optimized 版本 - 寻味宜宾</title>
+    
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/mobile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- 地图页 -->
+        <div class="page page-map active" id="page-map">
+            <!-- 筛选栏 -->
+            <div class="map-filter-bar">
+                <div class="filter-item" data-filter="distance">
+                    <span>距离</span>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <path d="M3 5L6 8L9 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="filter-item" data-filter="rating">
+                    <span>评分</span>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <path d="M3 5L6 8L9 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="filter-item" data-filter="cuisine">
+                    <span>菜系</span>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <path d="M3 5L6 8L9 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+            <!-- 地图容器 -->
+            <div class="map-container" id="map-container"></div>
+            <!-- 底部餐厅卡片 -->
+            <div class="map-bottom-card" id="map-bottom-card">
+                <div class="map-card-slider" id="map-card-slider">
+                    <!-- 餐厅卡片将通过 JS 动态渲染 -->
+                </div>
+                <div class="map-card-indicator" id="map-card-indicator"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 高德地图API -->
+    <script src="https://webapi.amap.com/maps?v=2.0&key=77f3fe9b3e968c0cbb27ee122ca38c82&plugins=AMap.Geolocation,AMap.PlaceSearch,AMap.Geocoder"></script>
+    <!-- 配置文件 -->
+    <script src="src/config/api-config.js"></script>
+    <!-- 数据层 -->
+    <script src="src/data/restaurants.js"></script>
+    <script src="src/data/yibin-restaurants.js"></script>
+    <script src="src/utils/storage.js"></script>
+    <script src="src/utils/location.js"></script>
+    <!-- 组件 -->
+    <script src="src/components/filter-dropdown.js"></script>
+    <!-- 功能模块 - 使用 optimized 版本 -->
+    <script src="src/modules/map-module.js.optimized"></script>
+    
+    <script>
+        // 初始化地图模块
+        document.addEventListener('DOMContentLoaded', function() {
+            MapModule.init();
+        });
+    </script>
+</body>
+
+</html>

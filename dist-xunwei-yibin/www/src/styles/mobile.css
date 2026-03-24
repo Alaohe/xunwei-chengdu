@@ -1,0 +1,398 @@
+/* 移动端专用样式 */
+
+/* 安全区域适配 */
+@supports (padding: env(safe-area-inset-top)) {
+    body.native-app {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    
+    body.native-app .page {
+        padding-top: calc(16px + env(safe-area-inset-top));
+    }
+    
+    body.native-app .bottom-nav {
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+    
+    body.native-app .page-detail .detail-header {
+        padding-top: env(safe-area-inset-top);
+    }
+    
+    body.native-app .map-bottom-card {
+        padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    
+    body.native-app .search-modal,
+    body.native-app .rating-modal,
+    body.native-app .random-result-modal {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* 触摸优化 */
+* {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+input, textarea, select {
+    -webkit-touch-callout: default;
+}
+
+a, button, .clickable, .restaurant-card, .nav-item {
+    touch-action: manipulation;
+}
+
+/* 按钮触摸反馈 */
+.btn-touch-feedback {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-touch-feedback::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+}
+
+.btn-touch-feedback:active::after {
+    width: 200%;
+    height: 200%;
+}
+
+/* 移动端卡片优化 */
+body.native-app .restaurant-card {
+    transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+body.native-app .restaurant-card:active {
+    transform: scale(0.98);
+    box-shadow: var(--shadow-sm);
+}
+
+/* 底部导航触摸优化 */
+body.native-app .nav-item {
+    transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+}
+
+body.native-app .nav-item:active {
+    transform: scale(0.9);
+    opacity: 0.8;
+}
+
+/* 地图卡片滑动优化 */
+body.native-app .map-card-slider {
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+}
+
+body.native-app .map-card {
+    touch-action: pan-y;
+}
+
+/* 搜索框触摸优化 */
+body.native-app .search-box:active {
+    transform: scale(0.98);
+    background-color: var(--color-bg-hover);
+}
+
+/* 详情页返回按钮 */
+body.native-app .back-btn {
+    transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+}
+
+body.native-app .back-btn:active {
+    transform: scale(0.9);
+    opacity: 0.8;
+}
+
+/* 收藏按钮触摸反馈 */
+body.native-app .favorite-btn:active,
+body.native-app .detail-favorite-btn:active {
+    transform: scale(0.85);
+}
+
+/* 评分星星触摸优化 */
+body.native-app .star {
+    transition: transform 0.1s ease-out;
+}
+
+body.native-app .star:active {
+    transform: scale(1.2);
+}
+
+/* 弹窗动画优化 */
+body.native-app .search-modal,
+body.native-app .rating-modal,
+body.native-app .random-result-modal {
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* 下拉刷新指示器 */
+.pull-refresh-indicator {
+    position: fixed;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-60px);
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0;
+    z-index: 9999;
+}
+
+.pull-refresh-indicator.visible {
+    opacity: 1;
+}
+
+.pull-refresh-indicator.refreshing {
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: translateX(-50%) rotate(0deg); }
+    to { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* iOS平台特定样式 */
+body.ios-device {
+    -webkit-overflow-scrolling: touch;
+}
+
+body.ios-device .page {
+    overscroll-behavior: none;
+}
+
+body.ios-device .bottom-nav {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+/* Android平台特定样式 */
+body.android-device .bottom-nav {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+/* 禁用文本选择（移动端体验更好） */
+body.native-app .restaurant-card,
+body.native-app .nav-item,
+body.native-app .detail-btn,
+body.native-app .filter-item {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* 允许输入框选择文本 */
+body.native-app input,
+body.native-app textarea {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* 滚动条隐藏（移动端） */
+body.native-app ::-webkit-scrollbar {
+    display: none;
+}
+
+body.native-app {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* 图片懒加载占位符 */
+.lazy-image {
+    background-color: var(--color-bg-secondary);
+    background-image: linear-gradient(
+        90deg,
+        var(--color-bg-secondary) 0%,
+        var(--color-bg-hover) 50%,
+        var(--color-bg-secondary) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.lazy-image.loaded {
+    background-image: none;
+    animation: none;
+}
+
+/* 骨架屏优化 */
+body.native-app .skeleton {
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* 网络状态提示 */
+.network-status {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 8px 16px;
+    background: #FF9800;
+    color: white;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 10000;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+}
+
+.network-status.offline {
+    transform: translateY(0);
+}
+
+.network-status.online {
+    background: #4CAF50;
+}
+
+/* Toast通知优化 */
+body.native-app .toast-notification {
+    position: fixed;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    padding: 12px 24px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 10000;
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+body.native-app .toast-notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* 全屏模式适配 */
+body.native-app.fullscreen .page {
+    padding-top: calc(16px + env(safe-area-inset-top));
+}
+
+body.native-app.fullscreen .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+/* 横屏适配 */
+@media (orientation: landscape) {
+    body.native-app .today-recommend {
+        height: 140px;
+    }
+    
+    body.native-app .lottery-section {
+        height: 200px;
+    }
+    
+    body.native-app .map-bottom-card {
+        height: auto;
+        max-height: 50vh;
+    }
+}
+
+/* 小屏幕设备适配 */
+@media (max-width: 360px) {
+    body.native-app .recommend-title {
+        font-size: 20px;
+    }
+    
+    body.native-app .detail-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+    
+    body.native-app .restaurant-name {
+        font-size: 15px;
+    }
+}
+
+/* 大屏幕设备适配 */
+@media (min-width: 430px) {
+    body.native-app #app {
+        max-width: 430px;
+        margin: 0 auto;
+    }
+}
+
+/* 暗色模式支持（可选） */
+@media (prefers-color-scheme: dark) {
+    body.native-app.dark-mode {
+        --color-bg-primary: #1A1A1A;
+        --color-bg-secondary: #2D2D2D;
+        --color-bg-card: #333333;
+        --color-text-primary: #FFFFFF;
+        --color-text-secondary: #B0B0B0;
+        --color-text-tertiary: #808080;
+    }
+}
+
+/* 减少动画（用户偏好） */
+@media (prefers-reduced-motion: reduce) {
+    body.native-app * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+    body.native-app .restaurant-card {
+        border: 2px solid var(--color-text-primary);
+    }
+    
+    body.native-app .nav-item.active {
+        border-bottom: 3px solid var(--color-primary);
+    }
+}

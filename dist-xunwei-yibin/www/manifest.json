@@ -1,0 +1,102 @@
+{
+  "name": "寻味宜宾 - 美食推荐",
+  "short_name": "寻味宜宾",
+  "description": "发现宜宾美食，探索地道风味",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF8E7",
+  "theme_color": "#E53935",
+  "orientation": "portrait-primary",
+  "scope": "./",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "src/images/icons/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "src/images/icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "src/images/icons/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "src/images/icons/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "src/images/icons/icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "src/images/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "src/images/icons/icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "src/images/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["food", "lifestyle"],
+  "screenshots": [
+    {
+      "src": "src/images/screenshots/home.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "label": "首页"
+    },
+    {
+      "src": "src/images/screenshots/map.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "label": "地图探索"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "今日推荐",
+      "short_name": "推荐",
+      "description": "查看今日推荐美食",
+      "url": "./index.html#recommend",
+      "icons": [{ "src": "src/images/icons/recommend.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "地图探索",
+      "short_name": "地图",
+      "description": "在地图上探索美食",
+      "url": "./index.html#map",
+      "icons": [{ "src": "src/images/icons/map.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "我的收藏",
+      "short_name": "收藏",
+      "description": "查看收藏的餐厅",
+      "url": "./index.html#favorite",
+      "icons": [{ "src": "src/images/icons/favorite.png", "sizes": "96x96" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

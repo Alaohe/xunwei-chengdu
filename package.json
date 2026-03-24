@@ -1,0 +1,38 @@
+{
+  "name": "xunwei-yibin",
+  "version": "1.0.0",
+  "description": "寻味宜宾 - 美食推荐移动应用",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 8080 -c-1",
+    "build": "echo '静态项目无需构建'",
+    "cap:init": "npx cap init '寻味宜宾' com.yibin.food --web-dir .",
+    "cap:add:android": "npx cap add android",
+    "cap:add:ios": "npx cap add ios",
+    "cap:sync": "npx cap sync",
+    "cap:open:android": "npx cap open android",
+    "cap:open:ios": "npx cap open ios",
+    "android": "npm run cap:sync && npm run cap:open:android",
+    "ios": "npm run cap:sync && npm run cap:open:ios"
+  },
+  "keywords": [
+    "yibin",
+    "food",
+    "restaurant",
+    "mobile-app"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/geolocation": "^6.0.0",
+    "@capacitor/ios": "^6.0.0",
+    "@capacitor/splash-screen": "^6.0.0",
+    "@capacitor/status-bar": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "http-server": "^14.1.1"
+  }
+}
